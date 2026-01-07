@@ -1,0 +1,63 @@
+---
+
+/*
+    -------------------------------------------------
+    ----------  /devtalles.antonydev.tech  ----------
+    ----------  /01-curso-astro/ --------------------
+    ----------  /03-blog/  --------------------------
+    ----------  /src/pages/  ------------------------
+    ----------  /index.astro  ----------------------
+    -------------------------------------------------
+*/
+
+
+import Layout from '@layouts/Layout.astro';
+import { siteConfig } from '@config/site-config.ts';
+import { getCollection } from 'astro:content';
+import TypeBlogPost from '@components/TypeBlogPost.astro';
+
+
+const blogPosts = await getCollection('blog');
+
+//console.log(blogPosts);
+
+
+---
+
+
+<Layout title={siteConfig.title}>
+    
+
+    <!--  -----  Main component  -----  -->
+    <section class="bg-dark:bg-gray-900">
+        
+
+        <!--  -----  Container  -----  -->
+        <div class="container px-6 py-10 mx-auto">
+            
+            <!--  -----  Title Page Blog  -----  -->
+            <h1 class="
+                    text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-semibold text-amber-100 capitalize w-full text-center
+                    lg:text-4xl dark:text-white bg-blue-300 px-4 py-2 rounded-md flex flex-row items-center justify-center xs:gap-2 gap-10
+                    shadow-amber-100/20 shadow-md
+                "
+            >
+                <img src="/astro-official.svg" alt="Astro Logo" class="inline w-8 h-8 mr-2 mb-1"/>
+                    {siteConfig.title}
+                <img src="/astro-official.svg" alt="Astro Logo" class="inline w-8 h-8 mr-2 mb-1"/>
+            </h1>
+
+            <!--  -----  Posts Container  ----- -->
+            <div class="grid grid-cols-1 gap-8 mt-8 md:mt-16 md:grid-cols-2">
+                {
+                    blogPosts.map((post) => (
+                        <TypeBlogPost post={post} />
+                    ))
+                }
+            </div>
+
+        </div>
+
+    </section>
+
+</Layout>

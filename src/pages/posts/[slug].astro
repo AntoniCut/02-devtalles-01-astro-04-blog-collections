@@ -1,0 +1,77 @@
+---
+/*
+    --------------------------------------------------
+    ----------  /devtalles.antonydev.tech/  ----------
+    ----------  /01-curso-astro/ ---------------------
+    ----------  /04-blog-collections/  ---------------
+    ----------  /src/pages/posts/  -------------------
+    ----------  /[slug].astro  -----------------------
+    --------------------------------------------------
+*/
+
+import type { GetStaticPaths } from "astro";
+import BlogLayout from "@layouts/BlogLayout.astro";
+import { getCollection } from "astro:content";
+
+export const getStaticPaths = (async () => {
+
+    const blogPosts = await getCollection('blog');
+
+    return blogPosts.map(post => ({
+        params: { slug: post.slug },
+        props: { post },
+    }));
+
+}) satisfies GetStaticPaths;
+
+// export const getStaticPaths = (async () => {
+    
+//     const blogPosts = (await getCollection("blog")).sort(
+//         (a, b) => a.data.order - b.data.order
+//     );
+
+//     return blogPosts.map((post) => ({
+//         params: { slug: post.slug },
+//         props: { post },
+//     }));
+
+// }) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const frontmatter = post.data;
+
+const { Content, headings } = await post.render();
+
+//console.log('headings =>', headings);
+
+---
+
+
+<BlogLayout title={frontmatter.title}>
+    
+    <h1 class="text-xs text-blue-800 mb-0 border-b-2 border-blue-800 pb-1 font-bold">
+        {frontmatter.title}  
+    </h1>
+
+    <h4 class="text-md text-gray-400 mb-5">
+        {frontmatter.author}
+    </h4>
+
+    <h3 class="border-b-2 border-blue-800 w-3xs"> 
+        Tabla de contenidos 
+    </h3>
+    
+    <ol class="mb-5 list-decimal list-inside">
+        {
+            headings.map((heading, index) => (
+                <li>
+                    <a href={`#${heading.slug}`}> {index + 1} - {heading.text}</a>
+                </li>
+            ))  
+        }
+    </ol>
+
+    <!--  -----  Contenido  -----   -->
+    <Content />
+
+</BlogLayout>

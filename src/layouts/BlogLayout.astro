@@ -1,0 +1,53 @@
+---
+
+/*
+    -------------------------------------------------
+    ----------  devtalles.antonydev.tech/  ----------
+    ----------  /01-curso-astro/ --------------------
+    ----------  /03-blog/  --------------------------
+    ----------  /src/layouts/  ----------------------
+    ----------  /BlogLayout.astro  ------------------
+    -------------------------------------------------
+*/
+
+import { ClientRouter } from 'astro:transitions';
+import '@styles/blog.css';
+
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+
+---
+
+<html lang="es">
+	
+    <head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/astro-official.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title> {title} </title>
+        <ClientRouter/>
+	</head>
+	
+    <body class="bg-gray-900 flex flex-col items-center min-h-screen">
+
+        <a href="/" id="btnBack" class="self-start ml-4 mt-4"> Regresar </a>
+    
+        <main class="mb-10 max-w-5xl px-2 py-2 w-full">
+
+            <slot />
+
+        </main>
+
+        <div class="my-20">
+            <a href="#btnBack"> Ir arriba </a>
+        </div>
+        
+    </body>
+
+</html>
+ 

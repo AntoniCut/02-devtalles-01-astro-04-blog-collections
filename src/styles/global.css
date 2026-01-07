@@ -1,0 +1,20 @@
+/*
+    ----------  /devtalles.antonydev.tech/  ----------
+    ----------  /01-curso-astro/ ---------------------
+    ----------  /03-blog/  ---------------------------
+    ----------  /src/styles/  ------------------------
+    ----------  /global.css  -------------------------
+    --------------------------------------------------
+*/
+
+
+@import "tailwindcss";
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(*) {
+    animation-duration: 1000ms;
+    animation-timing-function: ease-in-out;
+}
